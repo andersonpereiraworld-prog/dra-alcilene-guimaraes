@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agendar consulta | Dra. Alcilene Guimarães · Medicina capilar</title>
+<meta name="description" content="Agende sua consulta com a Dra. Alcilene Guimarães: presencial em Balneário Piçarras ou Jaraguá do Sul, ou teleconsulta para todo o Brasil. Escolha o dia e o horário em um minuto.">
+<meta name="theme-color" content="#363535">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* paleta: Deep bluish green, Moderate green, Laurel green, Light cream, Tuscan gold */
+  /* paleta: dourado #D4AC85 -> #8C6640, rosé #DCCECD, grafite #4E4D4D (--deep* = grafite) */
+  --deep:#4E4D4D; --deep-d:#363535; --moss:#8C6640; --laurel:#DCCECD; --cream:#FCF7F0; --gold:#C9A07A; --gold-l:#DEBE9B; --gold-d:#8C6640;
+  --ink:#2B2A2A; --ink-soft:#6B6665;
+  --serif:'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans:'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pad:clamp(20px,5vw,64px); --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;font-size:15px}
+body{font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--cream);background:var(--deep-d);overflow-x:clip;-webkit-font-smoothing:antialiased;min-height:100svh}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+::selection{background:var(--gold);color:var(--deep-d)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 var(--pad);position:relative;z-index:2}
+
+.glass{position:relative;background:linear-gradient(140deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 60%);
+  -webkit-backdrop-filter:blur(22px) saturate(1.35);backdrop-filter:blur(22px) saturate(1.35);
+  border:1px solid rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 30px 60px -32px rgba(0,0,0,.6)}
+
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.64rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.h1{font-family:var(--sans);font-weight:300;font-size:clamp(1.8rem,6.4vw,2.9rem);line-height:1.05;letter-spacing:-.035em;margin:0 0 14px}
+.h1 em{font-style:italic;font-weight:300;color:var(--gold)}
+.lead{font-size:clamp(.95rem,2.4vw,1.04rem);color:rgba(252,247,240,.75);max-width:34em}
+
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;
+  background:var(--gold);color:var(--deep-d);font-weight:600;font-size:.84rem;overflow:hidden;isolation:isolate;transition:transform .5s var(--ease);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--gold-l);transform:translateY(101%);transition:transform .55s var(--ease);z-index:-1}
+.btn:hover::before{transform:none}
+.btn:active{transform:scale(.97)}
+.btn.glass{background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.04));color:var(--cream);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.glass::before{background:rgba(255,255,255,.12)}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.42;pointer-events:none}
+.btn svg{width:18px;height:18px;flex:none}
+.link-arrow{display:inline-flex;align-items:center;gap:10px;font-weight:500;font-size:.86rem;padding:10px 0;border-bottom:1px solid currentColor}
+
+/* ===== HEADER ===== */
+.header{position:fixed;top:0;left:0;right:0;z-index:100;padding:10px 10px 0}
+.header-in{max-width:1320px;margin:0 auto;height:58px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px 0 12px;
+  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 24px 48px -28px rgba(0,0,0,.6);color:var(--cream)}
+.brand{display:flex;align-items:center;gap:11px;line-height:1;min-width:0}
+.mono{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold-l);display:grid;place-items:center;font-family:var(--sans);font-size:1.05rem;color:var(--gold-l);letter-spacing:-.06em;flex:none}
+.mono i{font-style:italic}
+.brand-name{font-size:.84rem;font-weight:600;letter-spacing:-.01em;color:var(--cream)}
+.brand-sub{display:block;font-size:.5rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(252,247,240,.6);margin-top:5px;font-weight:600}
+.head-r{display:flex;align-items:center;gap:6px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.1);font-size:.74rem;font-weight:600;color:var(--cream);transition:background .3s}
+.back:hover{background:rgba(255,255,255,.18)}
+.back svg{width:15px}
+.back span{display:none}
+.head-wa{display:none;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--cream);color:var(--deep-d);font-size:.74rem;font-weight:600}
+.head-wa svg{width:16px}
+
+/* ===== PÁGINA ===== */
+.page{position:relative;padding:112px 0 70px}
+.intro{display:grid;gap:22px;margin-bottom:28px}
+.doc{display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:999px;justify-self:start}
+.doc img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:1.5px solid var(--gold)}
+.doc b{display:block;font-size:.88rem;font-weight:600}
+.doc small{display:block;font-size:.72rem;color:rgba(252,247,240,.65)}
+.doc .stars{color:var(--gold);letter-spacing:1px}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font-size:.74rem;font-weight:500;color:rgba(252,247,240,.85);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.facts svg{width:14px;color:var(--gold)}
+
+/* ===== AGENDAMENTO ===== */
+.bk{border-radius:clamp(18px,2vw,24px);padding:clamp(18px,3vw,34px)}
+.progress{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:24px}
+.progress i{height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
+.progress i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.progress i.on::after{transform:none}
+.bk-grid{display:grid;gap:24px}
+.bk-main{display:grid;gap:28px}
+.bk-step{display:grid;gap:14px}
+.bk-label{display:flex;align-items:center;gap:12px;font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.bk-label i{font-style:normal;width:26px;height:26px;border-radius:50%;border:1px solid rgba(196,154,108,.5);display:grid;place-items:center;font-size:.66rem;letter-spacing:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:999px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.1)}
+.seg button{min-height:46px;border-radius:999px;font-size:.84rem;font-weight:600;color:rgba(252,247,240,.75);transition:all .35s var(--ease)}
+.seg button[aria-pressed="true"]{background:var(--cream);color:var(--deep-d)}
+.locs{display:grid;gap:8px}
+.loc{display:flex;align-items:center;gap:14px;text-align:left;padding:14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);transition:all .35s var(--ease)}
+.loc:hover{background:rgba(255,255,255,.09)}
+.loc .ic{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none;color:var(--gold)}
+.loc .ic svg{width:20px}
+.loc b{display:block;font-size:.94rem;font-weight:600}
+.loc small{display:block;font-size:.74rem;color:rgba(252,247,240,.6)}
+.loc[aria-pressed="true"]{background:var(--cream);color:var(--deep-d);border-color:var(--cream)}
+.loc[aria-pressed="true"] small{color:var(--ink-soft)}
+.loc[aria-pressed="true"] .ic{background:var(--deep);color:var(--gold)}
+.dates{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}
+.dates::-webkit-scrollbar{display:none}
+.date{flex:none;width:62px;scroll-snap-align:start;padding:11px 0;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:3px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);transition:all .35s var(--ease)}
+.date small{font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:rgba(252,247,240,.6);font-weight:600}
+.date b{font-weight:600;font-size:1.3rem;line-height:1.1}
+.date span{font-size:.62rem;color:rgba(252,247,240,.55)}
+.date[disabled]{opacity:.26;cursor:not-allowed}
+.date[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--deep-d)}
+.date[aria-pressed="true"] small,.date[aria-pressed="true"] span{color:var(--deep-d)}
+.month-label{margin-left:auto;letter-spacing:0;font-weight:500;text-transform:capitalize;color:rgba(252,247,240,.6)}
+.times-wrap{display:grid;gap:16px}
+.times-group{display:grid;gap:8px}
+.times-group h4{font-size:.72rem;font-weight:500;color:rgba(252,247,240,.6)}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.time{min-height:42px;border-radius:10px;font-weight:600;font-size:.88rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);transition:all .3s var(--ease)}
+.time:hover:not([disabled]){background:rgba(255,255,255,.13)}
+.time[disabled]{opacity:.28;text-decoration:line-through;cursor:not-allowed}
+.time[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--deep-d)}
+.empty{font-size:.86rem;color:rgba(252,247,240,.6);padding:18px;border-radius:18px;border:1px dashed rgba(255,255,255,.2);text-align:center;width:100%}
+.fields{display:grid;gap:10px}
+.field{position:relative}
+.field input,.field textarea{width:100%;min-height:56px;font-size:16px!important;padding:24px 18px 10px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:var(--cream);font-size:1rem;outline:none;transition:border-color .3s,background .3s;resize:none}
+.field textarea{min-height:96px}
+.field input:focus,.field textarea:focus{border-color:var(--gold);background:rgba(255,255,255,.1)}
+.field label{position:absolute;left:18px;top:18px;font-size:.92rem;color:rgba(252,247,240,.6);pointer-events:none;transition:all .25s var(--ease)}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{top:8px;font-size:.66rem;letter-spacing:.06em;color:var(--gold)}
+.field.err input{border-color:#e9a28f}
+.summary{border-radius:16px;padding:22px;display:grid;gap:14px;align-self:start;background:rgba(252,247,240,.06)}
+.summary h3{font-size:1.1rem;font-weight:600;letter-spacing:-.01em}
+.sum-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.86rem}
+.sum-row span{color:rgba(252,247,240,.6)}
+.sum-row b{text-align:right;font-weight:600}
+.sum-row b.wait{color:rgba(252,247,240,.35);font-weight:400}
+.sum-note{font-size:.72rem;color:rgba(252,247,240,.55);line-height:1.55}
+.bk-done{display:none;text-align:center;padding:30px 10px;gap:14px;justify-items:center}
+.bk.done .bk-grid,.bk.done .progress{display:none}
+.bk.done .bk-done{display:grid}
+.check{width:84px;height:84px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:var(--deep-d);box-shadow:0 0 0 10px rgba(196,154,108,.16)}
+.check svg{width:38px;stroke-dasharray:40;stroke-dashoffset:40}
+.bk.done .check svg{animation:draw .7s .2s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.bk-done h2{font-weight:300;font-size:clamp(1.9rem,6vw,2.6rem);letter-spacing:-.03em;line-height:1.05}
+.bk-done h2 em{font-style:italic;color:var(--gold);font-weight:300}
+.bk-done p{color:rgba(252,247,240,.78);max-width:30em}
+.bk-done .acts{display:grid;gap:10px;width:100%;max-width:380px;margin-top:8px}
+.demo-note{margin-top:16px;font-size:.72rem;color:rgba(252,247,240,.45);text-align:center}
+.foot{position:relative;z-index:2;padding:26px var(--pad) calc(26px + env(safe-area-inset-bottom));text-align:center;font-size:.72rem;color:rgba(252,247,240,.45)}
+
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (min-width:900px){
+  .header{padding:14px 18px 0}
+  .header-in{height:62px;padding:0 8px 0 12px}
+  .back span{display:inline}
+  .head-wa{display:inline-flex}
+  .page{padding:130px 0 80px}
+  .intro{grid-template-columns:1.2fr .8fr;align-items:end;gap:60px;margin-bottom:36px}
+  .intro-side{display:grid;gap:14px;justify-items:end}
+  .doc{justify-self:end}
+  .facts{justify-content:flex-end}
+  .bk-grid{grid-template-columns:1.35fr .65fr;gap:28px;align-items:start}
+  .bk-main{gap:32px}
+  .locs{grid-template-columns:repeat(3,1fr)}
+  .loc{flex-direction:column;align-items:flex-start}
+  .times{grid-template-columns:repeat(6,1fr)}
+  .fields{grid-template-columns:1fr 1fr}
+  .fields .field.wide{grid-column:1/-1}
+  .summary{position:sticky;top:110px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+
+<header class="header">
+  <div class="header-in">
+    <a href="index.html" class="brand" aria-label="Dra. Alcilene Guimarães, voltar ao site">
+      <span class="mono">A<i>G</i></span>
+      <span><span class="brand-name">Dra. Alcilene Guimarães</span><span class="brand-sub">Medicina capilar</span></span>
+    </a>
+    <div class="head-r">
+      <a class="head-wa" data-wa="Olá, Dra. Alcilene! Estou na página de agendamento e tenho uma dúvida." href="https://wa.me/5547999577749" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2s9.8 4.4 9.8 9.8-4.4 9.8-9.8 9.8z"/></svg>Dúvidas no WhatsApp</a>
+      <a class="back" href="index.html" aria-label="Voltar ao site"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 8H2M7 3 2 8l5 5"/></svg><span>Voltar ao site</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <div class="intro">
+      <div class="rv">
+        <h1 class="h1">Escolha o seu horário. <em>Leva um minuto.</em></h1>
+        <p class="lead">Escolha onde quer ser atendida, o dia e o horário. A equipe da Dra. confirma pelo WhatsApp e te manda as orientações da consulta.</p>
+      </div>
+      <div class="intro-side rv">
+        <div class="doc glass">
+          <img src="img/retrato.jpg" width="774" height="726" alt="Dra. Alcilene Guimarães">
+          <div><b>Dra. Alcilene Guimarães</b><small>Médica · CRM-SC 41861</small><small><span class="stars">★★★★★</span> 5,0 · 21 avaliações</small></div>
+        </div>
+        <div class="facts">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/></svg>Piçarras · Jaraguá · Online</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5 10 17.5 19 7"/></svg>Particular</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bk glass rv" id="bk">
+      <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bk-grid">
+        <div class="bk-main">
+          <div class="bk-step">
+            <span class="bk-label"><i>1</i>Tipo de consulta</span>
+            <div class="seg" id="bkTipo">
+              <button aria-pressed="true" data-v="Primeira consulta">Primeira consulta</button>
+              <button aria-pressed="false" data-v="Retorno">Retorno</button>
+            </div>
+          </div>
+          <div class="bk-step">
+            <span class="bk-label"><i>2</i>Onde</span>
+            <div class="locs" id="bkLocs">
+              <button class="loc" aria-pressed="false" data-loc="pi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Balneário Piçarras</b><small>Presencial · Consultório AG</small></span></button>
+              <button class="loc" aria-pressed="false" data-loc="ja"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Jaraguá do Sul</b><small>Presencial</small></span></button>
+              <button class="loc" aria-pressed="false" data-loc="on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span><span><b>Teleconsulta</b><small>Por vídeo · todo o Brasil</small></span></button>
+            </div>
+          </div>
+          <div class="bk-step">
+            <span class="bk-label"><i>3</i>Dia<span class="month-label" id="bkMonth"></span></span>
+            <div class="dates" id="bkDates"><p class="empty">Escolha primeiro onde quer ser atendida.</p></div>
+          </div>
+          <div class="bk-step">
+            <span class="bk-label"><i>4</i>Horário</span>
+            <div id="bkTimes"><p class="empty">Os horários aparecem quando você escolhe o dia.</p></div>
+          </div>
+          <div class="bk-step">
+            <span class="bk-label"><i>5</i>Seus dados</span>
+            <div class="fields">
+              <div class="field"><input id="fNome" type="text" placeholder=" " autocomplete="name"><label for="fNome">Nome completo</label></div>
+              <div class="field"><input id="fTel" type="tel" inputmode="tel" placeholder=" " autocomplete="tel"><label for="fTel">WhatsApp com DDD</label></div>
+              <div class="field wide"><textarea id="fObs" placeholder=" " rows="2"></textarea><label for="fObs">O que mais te incomoda hoje? (opcional)</label></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="summary glass">
+          <h3>Seu agendamento</h3>
+          <div>
+            <div class="sum-row"><span>Consulta</span><b id="sTipo">Primeira consulta</b></div>
+            <div class="sum-row"><span>Onde</span><b id="sLoc" class="wait">a escolher</b></div>
+            <div class="sum-row"><span>Dia</span><b id="sDia" class="wait">a escolher</b></div>
+            <div class="sum-row"><span>Horário</span><b id="sHora" class="wait">a escolher</b></div>
+            <div class="sum-row"><span>Investimento</span><b>a partir de R$ 600</b></div>
+          </div>
+          <button class="btn full" id="bkConfirm" disabled>Confirmar agendamento</button>
+          <p class="sum-note">Atendimento particular. Você recebe a confirmação e as orientações da consulta pelo WhatsApp.</p>
+        </aside>
+      </div>
+
+      <div class="bk-done" role="status">
+        <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5 10 17.5 19 7"/></svg></span>
+        <h2>Pedido <em>enviado!</em></h2>
+        <p id="doneText"></p>
+        <div class="acts">
+          <a class="btn" id="doneWa" href="https://wa.me/5547999577749" target="_blank" rel="noopener">Falar com a equipe no WhatsApp</a>
+          <button class="btn glass" id="doneIcs">Adicionar à minha agenda</button>
+          <a class="link-arrow" href="index.html" style="justify-self:center;color:rgba(252,247,240,.7)">Voltar ao site</a>
+        </div>
+      </div>
+    </div>
+    <p class="demo-note">Prévia: os horários são de exemplo. Na versão final, eles vêm direto da agenda da Dra.</p>
+  </div>
+</main>
+
+<footer class="foot">Dra. Alcilene Guimarães · Médica · CRM-SC 41861 · Balneário Piçarras · Jaraguá do Sul · Teleconsulta</footer>
+
+<script>
+/* =========================================================
+   AGENDA (prévia)
+   Hoje os horários são gerados aqui mesmo, de exemplo.
+   Quando o sistema de agendamento existir, troque só estas
+   duas funções por chamadas à API, por exemplo:
+     horarios: (local, dataISO) => fetch('/api/horarios?local=' + local + '&data=' + dataISO).then(r => r.json())
+     agendar:  (dados) => fetch('/api/agendamentos', { method: 'POST', body: JSON.stringify(dados) }).then(r => r.json())
+   A página também aceita ?local=pi|ja|on&data=AAAA-MM-DD&hora=HH:MM
+   (é assim que os "próximos horários" do site abrem já com o horário escolhido).
+   ========================================================= */
+var LOCAIS = {
+  pi: { nome: 'Balneário Piçarras', curto: 'Piçarras', dias: [1, 3, 5] },  // seg, qua, sex
+  ja: { nome: 'Jaraguá do Sul', curto: 'Jaraguá do Sul', dias: [2, 4] },    // ter, qui
+  on: { nome: 'Teleconsulta', curto: 'Online', dias: [1, 2, 3, 4, 5, 6] }   // seg a sáb
+};
+var Agenda = {
+  horarios: function(local, iso){
+    var d = new Date(iso + 'T00:00:00'), wd = d.getDay(), L = LOCAIS[local];
+    if (!L || L.dias.indexOf(wd) < 0) return Promise.resolve([]);
+    var base = ['08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00'];
+    if (local === 'on') base = base.concat(['17:30','18:00','18:30']);
+    if (wd === 6) base = base.slice(0, 8);
+    var seed = 7; (iso + local).split('').forEach(function(c){ seed = (seed * 31 + c.charCodeAt(0)) % 2147483647; });
+    var rnd = function(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    var limite = new Date(Date.now() + 2 * 3600e3);
+    return Promise.resolve(base.map(function(h){ return { hora: h, livre: rnd() > 0.38 && new Date(iso + 'T' + h + ':00') > limite }; }));
+  },
+  agendar: function(dados){
+    try { var lista = JSON.parse(localStorage.getItem('agendamentos-previa') || '[]'); lista.push(dados); localStorage.setItem('agendamentos-previa', JSON.stringify(lista)); } catch(e){}
+    return new Promise(function(res){ setTimeout(function(){ res({ ok: true, id: 'AG' + Date.now().toString(36).toUpperCase() }); }, 700); });
+  }
+};
+
+(function(){
+  var WA = '5547999577749';
+  var wa = function(msg){ return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DIAS = ['dom','seg','ter','qua','qui','sex','sáb'], DIAS_L = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+  var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  var iso = function(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  var fromIso = function(s){ return new Date(s + 'T00:00:00'); };
+  var fmtDia = function(s){ var d = fromIso(s); return DIAS_L[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()]; };
+  document.querySelectorAll('[data-wa]').forEach(function(a){ a.href = wa(a.dataset.wa); });
+
+  // entrada suave
+  var rv = document.querySelectorAll('.rv');
+  requestAnimationFrame(function(){ rv.forEach(function(el, i){ setTimeout(function(){ el.classList.add('in'); }, 80 + i * 110); }); });
+
+  var bk = document.getElementById('bk');
+  var S = { tipo: 'Primeira consulta', local: null, data: null, hora: null };
+  var datesEl = document.getElementById('bkDates'), timesEl = document.getElementById('bkTimes'), monthEl = document.getElementById('bkMonth');
+  var confirmBtn = document.getElementById('bkConfirm'), fNome = document.getElementById('fNome'), fTel = document.getElementById('fTel'), fObs = document.getElementById('fObs');
+  var bars = document.querySelectorAll('.progress i');
+  var EMPTY_T = '<p class="empty">Os horários aparecem quando você escolhe o dia.</p>';
+
+  // sinais marcados no teste do site entram na queixa
+  try { var sn = sessionStorage.getItem('sinais'); if (sn) fObs.value = 'Percebi: ' + sn + '.'; } catch(e){}
+
+  function setSum(id, val){ var el = document.getElementById(id); el.textContent = val || 'a escolher'; el.classList.toggle('wait', !val); }
+  function validTel(){ return fTel.value.replace(/\D/g, '').length >= 10; }
+  function refresh(){
+    setSum('sTipo', S.tipo);
+    setSum('sLoc', !S.local ? '' : S.local === 'on' ? 'Teleconsulta · por vídeo' : 'Presencial · ' + LOCAIS[S.local].curto);
+    setSum('sDia', S.data ? fmtDia(S.data) : '');
+    setSum('sHora', S.hora);
+    var dadosOk = fNome.value.trim().length > 2 && validTel();
+    [true, !!S.local, !!S.data, !!S.hora, dadosOk].forEach(function(ok, i){ bars[i].classList.toggle('on', ok); });
+    confirmBtn.disabled = !(S.local && S.data && S.hora && dadosOk);
+  }
+  document.querySelectorAll('#bkTipo button').forEach(function(b){ b.addEventListener('click', function(){
+    document.querySelectorAll('#bkTipo button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); S.tipo = b.dataset.v; refresh();
+  }); });
+
+  function renderDates(){
+    var L = LOCAIS[S.local], today = new Date(); today.setHours(0, 0, 0, 0);
+    var html = '', first = null, last = today;
+    for (var i = 0; i < 28; i++) {
+      var d = new Date(today); d.setDate(today.getDate() + i);
+      if (d.getDay() === 0) continue;
+      var ok = L.dias.indexOf(d.getDay()) >= 0, k = iso(d); last = d;
+      if (ok && !first && i > 0) first = k;
+      html += '<button class="date" data-d="' + k + '"' + (ok ? '' : ' disabled') + ' aria-pressed="' + (k === S.data) + '"><small>' + (i === 0 ? 'hoje' : i === 1 ? 'amanhã' : DIAS[d.getDay()]) + '</small><b>' + d.getDate() + '</b><span>' + MESES[d.getMonth()].slice(0, 3) + '</span></button>';
+    }
+    datesEl.innerHTML = html;
+    datesEl.querySelectorAll('.date:not([disabled])').forEach(function(b){ b.addEventListener('click', function(){ pickDate(b.dataset.d); }); });
+    monthEl.textContent = MESES[today.getMonth()] + (last.getMonth() !== today.getMonth() ? ' · ' + MESES[last.getMonth()] : '');
+    return first;
+  }
+  function renderTimes(list){
+    if (!list.some(function(x){ return x.livre; })) { timesEl.innerHTML = '<p class="empty">Esse dia está lotado. Escolha outro dia.</p>'; return; }
+    var grp = function(t, arr){ return arr.length ? '<div class="times-group"><h4>' + t + '</h4><div class="times">' + arr.map(function(x){
+      return '<button class="time" data-h="' + x.hora + '"' + (x.livre ? '' : ' disabled aria-label="' + x.hora + ' indisponível"') + ' aria-pressed="' + (x.hora === S.hora) + '">' + x.hora + '</button>'; }).join('') + '</div></div>' : ''; };
+    timesEl.innerHTML = '<div class="times-wrap">' + grp('Manhã', list.filter(function(x){ return x.hora < '12:00'; })) + grp(S.local === 'on' ? 'Tarde e noite' : 'Tarde', list.filter(function(x){ return x.hora >= '12:00'; })) + '</div>';
+    timesEl.querySelectorAll('.time:not([disabled])').forEach(function(b){ b.addEventListener('click', function(){
+      S.hora = b.dataset.h; timesEl.querySelectorAll('.time').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); refresh();
+    }); });
+  }
+  function pickDate(k, horaPre){
+    S.data = k; S.hora = null;
+    datesEl.querySelectorAll('.date').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.d === k); });
+    var sel = datesEl.querySelector('[data-d="' + k + '"]');
+    if (sel) datesEl.scrollTo({ left: Math.max(0, sel.offsetLeft - datesEl.offsetLeft - 8), behavior: reduce ? 'auto' : 'smooth' });
+    timesEl.innerHTML = '<p class="empty">Carregando horários…</p>';
+    Agenda.horarios(S.local, k).then(function(list){
+      if (horaPre && list.some(function(x){ return x.hora === horaPre && x.livre; })) S.hora = horaPre; // só aceita horário que ainda está livre
+      renderTimes(list); refresh();
+    });
+    refresh();
+  }
+  function pickLocal(loc, skipAuto){
+    S.local = loc; S.data = null; S.hora = null;
+    document.querySelectorAll('#bkLocs .loc').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.loc === loc); });
+    var first = renderDates(); timesEl.innerHTML = EMPTY_T;
+    if (!skipAuto && first) pickDate(first);
+    refresh();
+  }
+  document.querySelectorAll('#bkLocs .loc').forEach(function(b){ b.addEventListener('click', function(){ pickLocal(b.dataset.loc); }); });
+
+  fTel.addEventListener('input', function(){
+    var v = fTel.value.replace(/\D/g, '').slice(0, 11), o = v;
+    if (v.length > 2) o = '(' + v.slice(0, 2) + ') ' + v.slice(2);
+    if (v.length > 6) o = '(' + v.slice(0, 2) + ') ' + v.slice(2, v.length - 4) + '-' + v.slice(-4);
+    fTel.value = o; fTel.parentElement.classList.remove('err'); refresh();
+  });
+  fNome.addEventListener('input', refresh);
+
+  var lastBooking = null;
+  confirmBtn.addEventListener('click', function(){
+    if (!validTel()) { fTel.parentElement.classList.add('err'); return; }
+    confirmBtn.disabled = true; confirmBtn.textContent = 'Enviando…';
+    var dados = { tipo: S.tipo, local: S.local, data: S.data, hora: S.hora, nome: fNome.value.trim(), whatsapp: fTel.value, observacao: fObs.value.trim() };
+    Agenda.agendar(dados).then(function(r){
+      lastBooking = dados; lastBooking.id = r.id;
+      var onde = dados.local === 'on' ? 'por teleconsulta' : 'presencial em ' + LOCAIS[dados.local].nome;
+      document.getElementById('doneText').textContent = dados.nome.split(' ')[0] + ', seu pedido de ' + dados.tipo.toLowerCase() + ' ficou para ' + fmtDia(dados.data) + ', às ' + dados.hora + ', ' + onde + '. A equipe da Dra. confirma pelo WhatsApp em breve.';
+      document.getElementById('doneWa').href = wa('Olá! Acabei de agendar pelo site:\n• ' + dados.tipo + ' ' + onde + '\n• ' + fmtDia(dados.data) + ', às ' + dados.hora + '\nNome: ' + dados.nome + (dados.observacao ? '\nObs.: ' + dados.observacao : '') + '\nPedido ' + r.id);
+      bk.classList.add('done'); confirmBtn.textContent = 'Confirmar agendamento';
+      try { sessionStorage.removeItem('sinais'); } catch(e){}
+      window.scrollTo({ top: bk.getBoundingClientRect().top + scrollY - 100, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+  document.getElementById('doneIcs').addEventListener('click', function(){
+    if (!lastBooking) return;
+    var b = lastBooking, d = b.data.replace(/-/g, ''), h = b.hora.replace(':', '') + '00';
+    var end = String(parseInt(b.hora.slice(0, 2), 10) + 1).padStart(2, '0') + b.hora.slice(3) + '00';
+    var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dra Alcilene Guimaraes//Agendamento//PT','BEGIN:VEVENT','UID:' + b.id + '@dra-alcilene',
+      'DTSTART:' + d + 'T' + h, 'DTEND:' + d + 'T' + end, 'SUMMARY:' + b.tipo + ' - Dra. Alcilene Guimarães',
+      'LOCATION:' + (b.local === 'on' ? 'Teleconsulta (link enviado pelo WhatsApp)' : LOCAIS[b.local].nome + ' - SC'), 'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'consulta-dra-alcilene.ics'; a.click();
+  });
+
+  // abre já com local/dia/horário quando vem de um link do site
+  var q = new URLSearchParams(location.search), qLoc = q.get('local'), qData = q.get('data'), qHora = q.get('hora');
+  if (qLoc && LOCAIS[qLoc]) {
+    if (qData && /^\d{4}-\d{2}-\d{2}$/.test(qData)) {
+      pickLocal(qLoc, true);
+      if (datesEl.querySelector('.date[data-d="' + qData + '"]:not([disabled])')) pickDate(qData, qHora);
+      else pickLocal(qLoc);
+    } else pickLocal(qLoc);
+  }
+  refresh();
+})();
+</script>
+</body>
+</html>

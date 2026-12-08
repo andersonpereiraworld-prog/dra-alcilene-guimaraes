@@ -1,0 +1,4 @@
+# backups de versões e notas internas: ficam só na máquina
+index-v*.html
+agendar-v*.html
+README.md
